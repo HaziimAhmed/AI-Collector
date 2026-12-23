@@ -1,0 +1,50 @@
+# Runs the same checks as `npm run check` on a computer. It uses no secrets, publishes
+# nothing and deploys nothing. The actions are pinned to exact versions on purpose.
+name: Check
+
+on:
+  push:
+    branches: [main, "integration/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install the app's packages, exactly as locked
+        run: npm run setup
+      - name: Known security problems in packages
+        run: npm audit --prefix apps/web --audit-level=high
+      - name: Types and build
+        run: npm run typecheck && npm run build
+      - name: Engine tests
+        run: npm run test:engine
+      - name: Privacy probes and one full workflow
+        run: npm run test:privacy && npm run test:e2e
+      - name: App and bridge tests
+        run: npm run test:app
+        env:
+          REQUIRE_ENGINE: "1"
+      - name: App, engine and bridge contracts
+        run: npm run test:contract && npm run samples:check

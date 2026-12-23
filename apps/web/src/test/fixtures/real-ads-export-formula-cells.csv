@@ -1,0 +1,4 @@
+Campaign name,Ad set name,Results,Amount spent (EGP),Impressions
+=HYPERLINK("http://evil.example.test","click"),+cmd|calc,5,100,2000
+@SUM(1+1),-2+3,3,50,1000
+"=1+1","\t=2+2",2,30,500

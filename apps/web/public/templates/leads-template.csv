@@ -1,0 +1,126 @@
+id,adSet,receivedAt,outcome,budgetFit,timeline
+L-0001,Interest - Photography,2026-11-02T09:00:00Z,qualified,partly,soon
+L-0002,Interest - Photography,2026-11-03T10:00:00Z,qualified,yes,now
+L-0003,Interest - Photography,2026-11-04T11:00:00Z,qualified,partly,soon
+L-0004,Interest - Photography,2026-11-05T12:00:00Z,qualified,yes,now
+L-0005,Interest - Photography,2026-11-06T13:00:00Z,qualified,partly,soon
+L-0006,Interest - Photography,2026-11-07T14:00:00Z,qualified,yes,now
+L-0007,Interest - Photography,2026-11-08T15:00:00Z,qualified,partly,soon
+L-0008,Interest - Photography,2026-11-09T16:00:00Z,qualified,yes,now
+L-0009,Interest - Photography,2026-11-10T17:00:00Z,qualified,partly,soon
+L-0010,Interest - Photography,2026-11-11T18:00:00Z,qualified,yes,now
+L-0011,Interest - Photography,2026-11-12T19:00:00Z,qualified,partly,soon
+L-0012,Interest - Photography,2026-11-13T08:00:00Z,qualified,yes,now
+L-0013,Interest - Photography,2026-11-14T09:00:00Z,qualified,partly,soon
+L-0014,Interest - Photography,2026-11-15T10:00:00Z,qualified,yes,now
+L-0015,Interest - Photography,2026-11-16T11:00:00Z,qualified,partly,soon
+L-0016,Interest - Photography,2026-11-17T12:00:00Z,qualified,yes,now
+L-0017,Interest - Photography,2026-11-18T13:00:00Z,qualified,partly,soon
+L-0018,Interest - Photography,2026-11-19T14:00:00Z,qualified,yes,now
+L-0019,Interest - Photography,2026-11-20T15:00:00Z,qualified,partly,soon
+L-0020,Interest - Photography,2026-11-21T16:00:00Z,qualified,yes,now
+L-0021,Interest - Photography,2026-11-22T17:00:00Z,qualified,partly,soon
+L-0022,Interest - Photography,2026-11-23T18:00:00Z,qualified,yes,now
+L-0023,Interest - Photography,2026-11-24T19:00:00Z,qualified,partly,soon
+L-0024,Interest - Photography,2026-11-25T08:00:00Z,qualified,yes,now
+L-0025,Interest - Photography,2026-11-26T09:00:00Z,qualified,partly,soon
+L-0026,Interest - Photography,2026-11-27T10:00:00Z,won,yes,now
+L-0027,Interest - Photography,2026-11-28T11:00:00Z,won,partly,soon
+L-0028,Interest - Photography,2026-11-01T12:00:00Z,won,yes,now
+L-0029,Interest - Photography,2026-11-02T13:00:00Z,won,partly,soon
+L-0030,Interest - Photography,2026-11-03T14:00:00Z,won,yes,now
+L-0031,Interest - Photography,2026-11-04T15:00:00Z,unqualified,unknown,unknown
+L-0032,Interest - Photography,2026-11-05T16:00:00Z,unqualified,yes,now
+L-0033,Interest - Photography,2026-11-06T17:00:00Z,unqualified,partly,soon
+L-0034,Interest - Photography,2026-11-07T18:00:00Z,unqualified,no,later
+L-0035,Interest - Photography,2026-11-08T19:00:00Z,unqualified,unknown,unknown
+L-0036,Interest - Photography,2026-11-09T08:00:00Z,unqualified,yes,now
+L-0037,Interest - Photography,2026-11-10T09:00:00Z,unqualified,partly,soon
+L-0038,Interest - Photography,2026-11-11T10:00:00Z,unqualified,no,later
+L-0039,Interest - Photography,2026-11-12T11:00:00Z,unqualified,unknown,unknown
+L-0040,Interest - Photography,2026-11-13T12:00:00Z,unqualified,yes,now
+L-0041,Interest - Photography,2026-11-14T13:00:00Z,unqualified,partly,soon
+L-0042,Interest - Photography,2026-11-15T14:00:00Z,unqualified,no,later
+L-0043,Interest - Photography,2026-11-16T15:00:00Z,unqualified,unknown,unknown
+L-0044,Interest - Photography,2026-11-17T16:00:00Z,unqualified,yes,now
+L-0045,Interest - Photography,2026-11-18T17:00:00Z,unqualified,partly,soon
+L-0046,Interest - Photography,2026-11-19T18:00:00Z,lost,no,later
+L-0047,Interest - Photography,2026-11-20T19:00:00Z,lost,unknown,unknown
+L-0048,Interest - Photography,2026-11-21T08:00:00Z,lost,yes,now
+L-0049,Interest - Photography,2026-11-22T09:00:00Z,lost,partly,soon
+L-0050,Interest - Photography,2026-11-23T10:00:00Z,lost,no,later
+L-0051,Interest - Photography,2026-11-24T11:00:00Z,pending,unknown,unknown
+L-0052,Interest - Photography,2026-11-25T12:00:00Z,pending,yes,now
+L-0053,Interest - Photography,2026-11-26T13:00:00Z,pending,partly,soon
+L-0054,Interest - Photography,2026-11-27T14:00:00Z,pending,no,later
+L-0055,Interest - Photography,2026-11-28T15:00:00Z,pending,unknown,unknown
+L-0056,Interest - Photography,2026-11-01T16:00:00Z,pending,yes,now
+L-0057,Interest - Photography,2026-11-02T17:00:00Z,no-answer,partly,soon
+L-0058,Interest - Photography,2026-11-03T18:00:00Z,no-answer,no,later
+L-0059,Interest - Photography,2026-11-04T19:00:00Z,no-answer,unknown,unknown
+L-0060,Interest - Photography,2026-11-05T08:00:00Z,no-answer,yes,now
+L-0061,Broad,2026-11-06T09:00:00Z,qualified,partly,soon
+L-0062,Broad,2026-11-07T10:00:00Z,qualified,yes,now
+L-0063,Broad,2026-11-08T11:00:00Z,qualified,partly,soon
+L-0064,Broad,2026-11-09T12:00:00Z,qualified,yes,now
+L-0065,Broad,2026-11-10T13:00:00Z,qualified,partly,soon
+L-0066,Broad,2026-11-11T14:00:00Z,qualified,yes,now
+L-0067,Broad,2026-11-12T15:00:00Z,unqualified,unknown,unknown
+L-0068,Broad,2026-11-13T16:00:00Z,unqualified,yes,now
+L-0069,Broad,2026-11-14T17:00:00Z,unqualified,partly,soon
+L-0070,Broad,2026-11-15T18:00:00Z,unqualified,no,later
+L-0071,Broad,2026-11-16T19:00:00Z,unqualified,unknown,unknown
+L-0072,Broad,2026-11-17T08:00:00Z,unqualified,yes,now
+L-0073,Broad,2026-11-18T09:00:00Z,unqualified,partly,soon
+L-0074,Broad,2026-11-19T10:00:00Z,unqualified,no,later
+L-0075,Broad,2026-11-20T11:00:00Z,unqualified,unknown,unknown
+L-0076,Broad,2026-11-21T12:00:00Z,unqualified,yes,now
+L-0077,Broad,2026-11-22T13:00:00Z,unqualified,partly,soon
+L-0078,Broad,2026-11-23T14:00:00Z,unqualified,no,later
+L-0079,Broad,2026-11-24T15:00:00Z,unqualified,unknown,unknown
+L-0080,Broad,2026-11-25T16:00:00Z,unqualified,yes,now
+L-0081,Broad,2026-11-26T17:00:00Z,unqualified,partly,soon
+L-0082,Broad,2026-11-27T18:00:00Z,unqualified,no,later
+L-0083,Broad,2026-11-28T19:00:00Z,unqualified,unknown,unknown
+L-0084,Broad,2026-11-01T08:00:00Z,unqualified,yes,now
+L-0085,Broad,2026-11-02T09:00:00Z,unqualified,partly,soon
+L-0086,Broad,2026-11-03T10:00:00Z,unqualified,no,later
+L-0087,Broad,2026-11-04T11:00:00Z,unqualified,unknown,unknown
+L-0088,Broad,2026-11-05T12:00:00Z,unqualified,yes,now
+L-0089,Broad,2026-11-06T13:00:00Z,unqualified,partly,soon
+L-0090,Broad,2026-11-07T14:00:00Z,unqualified,no,later
+L-0091,Broad,2026-11-08T15:00:00Z,unqualified,unknown,unknown
+L-0092,Broad,2026-11-09T16:00:00Z,unqualified,yes,now
+L-0093,Broad,2026-11-10T17:00:00Z,unqualified,partly,soon
+L-0094,Broad,2026-11-11T18:00:00Z,unqualified,no,later
+L-0095,Broad,2026-11-12T19:00:00Z,lost,unknown,unknown
+L-0096,Broad,2026-11-13T08:00:00Z,lost,yes,now
+L-0097,Broad,2026-11-14T09:00:00Z,lost,partly,soon
+L-0098,Broad,2026-11-15T10:00:00Z,lost,no,later
+L-0099,Broad,2026-11-16T11:00:00Z,lost,unknown,unknown
+L-0100,Broad,2026-11-17T12:00:00Z,lost,yes,now
+L-0101,Broad,2026-11-18T13:00:00Z,pending,partly,soon
+L-0102,Broad,2026-11-19T14:00:00Z,pending,no,later
+L-0103,Broad,2026-11-20T15:00:00Z,pending,unknown,unknown
+L-0104,Broad,2026-11-21T16:00:00Z,no-answer,yes,now
+L-0105,Broad,2026-11-22T17:00:00Z,no-answer,partly,soon
+L-0106,Lookalike 1%,2026-11-23T18:00:00Z,qualified,yes,now
+L-0107,Lookalike 1%,2026-11-24T19:00:00Z,qualified,partly,soon
+L-0108,Lookalike 1%,2026-11-25T08:00:00Z,qualified,yes,now
+L-0109,Lookalike 1%,2026-11-26T09:00:00Z,qualified,partly,soon
+L-0110,Lookalike 1%,2026-11-27T10:00:00Z,qualified,yes,now
+L-0111,Lookalike 1%,2026-11-28T11:00:00Z,qualified,partly,soon
+L-0112,Lookalike 1%,2026-11-01T12:00:00Z,unqualified,yes,now
+L-0113,Lookalike 1%,2026-11-02T13:00:00Z,unqualified,partly,soon
+L-0114,Lookalike 1%,2026-11-03T14:00:00Z,unqualified,no,later
+L-0115,Lookalike 1%,2026-11-04T15:00:00Z,unqualified,unknown,unknown
+L-0116,Lookalike 1%,2026-11-05T16:00:00Z,unqualified,yes,now
+L-0117,Lookalike 1%,2026-11-06T17:00:00Z,unqualified,partly,soon
+L-0118,Lookalike 1%,2026-11-07T18:00:00Z,unqualified,no,later
+L-0119,Lookalike 1%,2026-11-08T19:00:00Z,unqualified,unknown,unknown
+L-0120,Lookalike 1%,2026-11-09T08:00:00Z,unqualified,yes,now
+L-0121,Lookalike 1%,2026-11-10T09:00:00Z,pending,partly,soon
+L-0122,Lookalike 1%,2026-11-11T10:00:00Z,pending,no,later
+L-0123,Lookalike 1%,2026-11-12T11:00:00Z,pending,unknown,unknown
+L-0124,Lookalike 1%,2026-11-13T12:00:00Z,no-answer,yes,now
+L-0125,Lookalike 1%,2026-11-14T13:00:00Z,no-answer,partly,soon

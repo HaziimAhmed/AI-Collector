@@ -1,0 +1,11 @@
+{
+  "name": "AI-Collector",
+  "short_name": "AI-Collector",
+  "description": "AI-Collector workspace (simulated data; nothing connected yet).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

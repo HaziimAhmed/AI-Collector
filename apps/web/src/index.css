@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (shadcn/ui convention: HSL values without hsl()). */
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 174 84% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 25% 94%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 174 50% 93%;
+    --accent-foreground: 174 84% 20%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 24% 89%;
+    --input: 214 24% 86%;
+    --ring: 174 84% 30%;
+    --radius: 0.75rem;
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 222 30% 20%;
+    --sidebar-border: 214 24% 90%;
+    --sim: 38 92% 92%;
+    --sim-foreground: 30 85% 28%;
+    --good: 142 72% 29%;
+    --warn: 32 95% 40%;
+    --bad: 0 72% 46%;
+
+    /* Chart tokens (validated reference palette, light steps). */
+    --chart-surface: #ffffff;
+    --chart-grid: #e5e7eb;
+    --chart-axis: #6b7280;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --series-4: #f2a600;
+    --series-6: #008a17;
+    --series-7: #6a4ce2;
+
+    /* Evidence labels (identity, always shown with text). */
+    --label-fact: #257de0;
+    --label-platform: #f47230;
+    --label-inference: #00b894;
+    --label-assumption: #f2a600;
+    /* Darker inks of the same hues for text (contrast on light surfaces). */
+    --label-fact-ink: #1b64be;
+    --label-platform-ink: #b4501a;
+    --label-inference-ink: #00785f;
+    --label-assumption-ink: #8a5a00;
+  }
+
+  .dark {
+    --background: 224 32% 7%;
+    --foreground: 210 30% 96%;
+    --card: 224 28% 10%;
+    --card-foreground: 210 30% 96%;
+    --popover: 224 28% 11%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 172 66% 45%;
+    --primary-foreground: 224 40% 8%;
+    --secondary: 222 22% 16%;
+    --secondary-foreground: 210 30% 94%;
+    --muted: 222 22% 15%;
+    --muted-foreground: 215 18% 66%;
+    --accent: 174 40% 16%;
+    --accent-foreground: 172 66% 70%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 20% 19%;
+    --input: 222 20% 22%;
+    --ring: 172 66% 45%;
+    --sidebar: 224 30% 9%;
+    --sidebar-foreground: 210 25% 88%;
+    --sidebar-border: 222 20% 16%;
+    --sim: 36 60% 16%;
+    --sim-foreground: 40 95% 70%;
+    --good: 142 60% 50%;
+    --warn: 38 92% 58%;
+    --bad: 0 80% 66%;
+
+    --chart-surface: #111827;
+    --chart-grid: #263041;
+    --chart-axis: #9ca3af;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-6: #0aac23;
+    --series-7: #9887ef;
+
+    --label-fact: #338ced;
+    --label-platform: #e76624;
+    --label-inference: #00a888;
+    --label-assumption: #d28e05;
+    --label-fact-ink: #84b9f3;
+    --label-platform-ink: #f4a074;
+    --label-inference-ink: #4fd1b5;
+    --label-assumption-ink: #f2c04f;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  [dir='rtl'] body { letter-spacing: 0; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .text-balance { text-wrap: balance; }
+  .scrollbar-thin { scrollbar-width: thin; }
+}
+
+/* Recharts: keep text in the theme's text inks. */
+.recharts-text { fill: var(--chart-axis); font-size: 12px; }
+.recharts-cartesian-grid line { stroke: var(--chart-grid); }
+.recharts-default-tooltip { direction: inherit; }

@@ -1,0 +1,22 @@
+name: Idea
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it help?
+  - type: checkboxes
+    id: effects
+    attributes:
+      label: Would it need any of these?
+      options:
+        - label: An outside service or an internet connection
+        - label: Money or an ad account
+        - label: Personal data

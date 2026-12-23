@@ -1,0 +1,26 @@
+{
+  "name": "ai-collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-Collector: a local, privacy-first marketing intelligence workspace (engine, bridge and web app).",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix apps/web",
+    "dev": "npm --prefix apps/web run dev",
+    "bridge": "npm --prefix apps/web run bridge",
+    "build": "npm --prefix apps/web run build",
+    "samples": "npm --prefix apps/web run samples",
+    "samples:check": "npm --prefix apps/web run samples:check",
+    "typecheck": "npm --prefix apps/web run typecheck",
+    "test:engine": "node --test \"tests/*.test.mjs\"",
+    "test:app": "npm --prefix apps/web test",
+    "test:contract": "npm --prefix apps/web run test:contract && npm --prefix apps/web run test:bridge-contract",
+    "test:e2e": "node tests/e2e/workflow.mjs",
+    "test:privacy": "node tests/e2e/privacy-probes.mjs",
+    "test": "npm run test:engine && npm run test:privacy && npm run test:e2e && npm run test:app",
+    "check": "npm run typecheck && npm run build && npm run test && npm run test:contract"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "ai-collector-brief",
+  "version": 1,
+  "brief": {
+    "offer": "SYNTHETIC TEST. Plimsy, an invented lesson service. Marker COPPER-HERON.",
+    "productPlace": "",
+    "price": "15 invented credits a month",
+    "buyerPlaces": "Mockford, an invented town",
+    "goal": "Get sign-ups (test only)",
+    "response": "Send a message",
+    "languages": "Arabic",
+    "budget": "",
+    "buyerKnowledge": "",
+    "competitors": "",
+    "limits": "",
+    "businessName": "",
+    "nameInSearch": false
+  }
+}

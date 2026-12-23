@@ -1,0 +1,19 @@
+{
+  "type": "ai-collector-brief",
+  "version": 1,
+  "brief": {
+    "offer": "SYNTHETIC TEST. Zorbit, an invented folding gadget. Marker QUARTZ-LANTERN.",
+    "productPlace": "",
+    "price": "40 invented credits",
+    "buyerPlaces": "Testville, an invented town",
+    "goal": "Get enquiries (test only)",
+    "response": "Fill in a form",
+    "languages": "English",
+    "budget": "",
+    "buyerKnowledge": "",
+    "competitors": "",
+    "limits": "",
+    "businessName": "Invented Zorbit Works",
+    "nameInSearch": false
+  }
+}

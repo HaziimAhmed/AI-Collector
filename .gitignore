@@ -1,0 +1,28 @@
+# Files Git must never save or upload
+
+# Secrets: API keys and passwords
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Downloaded packages
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Windows and editor clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# Private data: ad reports and lead files stay on this computer
+data/*
+!data/README.md
+
+# Personal Claude Code settings
+.claude/settings.local.json

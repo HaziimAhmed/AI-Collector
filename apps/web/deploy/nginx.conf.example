@@ -1,0 +1,38 @@
+# EXAMPLE ONLY. Not used by anything in this build; nothing has been deployed.
+# Reverse proxy in front of deploy/static-server.mjs (or serve dist/ directly).
+# Replace app.example.com with the owner's real domain at go-live.
+
+server {
+    listen 80;
+    server_name app.example.com;
+    return 301 https://$host$request_uri;           # HTTP only redirects
+}
+
+server {
+    listen 443 ssl http2;
+    server_name app.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/app.example.com/fullchain.pem;   # e.g. from Let's Encrypt
+    ssl_certificate_key /etc/letsencrypt/live/app.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # HSTS only once HTTPS works for the whole domain.
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    client_max_body_size 2m;                         # the app uploads small CSV files only
+    limit_req_zone $binary_remote_addr zone=aic:10m rate=10r/s;
+
+    location / {
+        limit_req zone=aic burst=40 nodelay;
+        proxy_pass http://127.0.0.1:4173;            # deploy/static-server.mjs (never 8080 or 8787)
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+
+    # The engine bridge is NOT exposed. It accepts only http://localhost:8080 on this
+    # computer and has no sign-in. A hosted backend needs real sign-in first.
+    location /bridge/ { return 404; }
+
+    access_log /var/log/nginx/aic.access.log;
+    error_log  /var/log/nginx/aic.error.log warn;
+}
