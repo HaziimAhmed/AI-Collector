@@ -92,7 +92,8 @@ test('Stage 1 is refused if isolation cannot be read', () => {
   const result = guarded(['engine/f4/f4.mjs', 'stage', '1', '--out', out]);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /could not be verified. Claude Code was not started/);
-  assert.equal(result.stderr.match(/BLOCKED: program start/g).length, 1); // only the check was tried
+  // On Windows only the check itself was tried. Elsewhere it refuses before trying anything.
+  assert.equal((result.stderr.match(/BLOCKED: program start/g) ?? []).length, process.platform === 'win32' ? 1 : 0);
   assert.deepEqual(readdirSync(out), []);
   rmSync(out, { recursive: true, force: true });
 });

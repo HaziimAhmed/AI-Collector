@@ -49,7 +49,7 @@ npm run check
 ```
 
 It checks types, builds the app and runs every test: engine, app, bridge, contracts,
-privacy probes and one full workflow over HTTP. GitHub runs the same command on
+privacy probes and one full workflow over HTTP. GitHub runs the same checks on
 Windows and Linux for every pull request. One engine test is skipped on purpose: it
 belongs to live AI calls, which are locked.
 

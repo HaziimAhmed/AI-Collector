@@ -36,23 +36,21 @@ jobs:
         run: npm run setup
       - name: Known security problems in packages
         run: npm audit --prefix apps/web --audit-level=high
+      # A failed step repeats its reason as a note on the pull request. The steps after it
+      # still run, so one run shows every problem.
       - name: Types and build
-        run: npm run typecheck && npm run build
+        run: node scripts/github-note-on-failure.mjs "npm run typecheck && npm run build"
       - name: Engine tests
-        run: >-
-          node --test
-          --test-reporter=spec --test-reporter-destination=stdout
-          --test-reporter=./scripts/github-test-reporter.mjs --test-reporter-destination=stdout
-          "tests/*.test.mjs"
-      # The next steps also run after a failure above, so one run shows every problem.
+        if: ${{ !cancelled() }}
+        run: node scripts/github-note-on-failure.mjs "npm run test:engine"
       - name: Privacy probes and one full workflow
         if: ${{ !cancelled() }}
-        run: npm run test:privacy && npm run test:e2e
+        run: node scripts/github-note-on-failure.mjs "npm run test:privacy && npm run test:e2e"
       - name: App and bridge tests
         if: ${{ !cancelled() }}
-        run: npm run test:app
+        run: node scripts/github-note-on-failure.mjs "npm run test:app"
         env:
           REQUIRE_ENGINE: "1"
       - name: App, engine and bridge contracts
         if: ${{ !cancelled() }}
-        run: npm run test:contract && npm run samples:check
+        run: node scripts/github-note-on-failure.mjs "npm run test:contract && npm run samples:check"
