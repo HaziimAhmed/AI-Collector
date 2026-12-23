@@ -62,11 +62,10 @@ The app's own Campaigns screen currently keeps its data in the browser, not in
 
 ## Folders this project does not have
 
-The restructuring brief suggested `agents/`, `integrations/`, `packages/`,
-`automation/` and `examples/` at the top level. They were not created, because
-each would be empty or would only rename something that works:
+Some projects have the top-level folders below. Here each would be empty, or would only
+rename something that works:
 
-| Suggested | Where it is |
+| You may look for | Where it is |
 | --- | --- |
 | `agents/` | `docs/foundation/agents/` (definitions) and `src/orchestration/` (roles) |
 | `integrations/` | `src/connector/` and `src/connectors/` |

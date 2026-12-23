@@ -372,7 +372,7 @@ export const ar: Dict = {
     noMatch: 'لا توجد مهارة مطابقة',
     kinds: { 'foundation-method': 'منهج أساسي', 'engine-module': 'وحدة في المحرك' },
     availability: { offline: 'متاحة دون اتصال', 'locked-until-live': 'مقفلة حتى التشغيل المباشر' },
-    note: 'مأخوذة من مستودع المحرك (docs/foundation/skills و src/intel). لم تُثبَّت أي شيفرة مهارات من طرف ثالث.',
+    note: 'مأخوذة من المحرك (docs/foundation/skills و src/intel). لم تُثبَّت أي شيفرة مهارات من طرف ثالث.',
   },
   history: {
     title: 'سجل الأبحاث والتقارير',

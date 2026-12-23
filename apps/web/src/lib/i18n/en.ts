@@ -371,7 +371,7 @@ export const en = {
     noMatch: 'No skill matches',
     kinds: { 'foundation-method': 'Foundation method', 'engine-module': 'Engine module' },
     availability: { offline: 'Available offline', 'locked-until-live': 'Locked until live' },
-    note: 'Listed from the engine repository (docs/foundation/skills and src/intel). No third-party skill code is installed.',
+    note: 'Listed from the engine (docs/foundation/skills and src/intel). No third-party skill code is installed.',
   },
   history: {
     title: 'Research history and reports',

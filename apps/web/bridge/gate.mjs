@@ -79,12 +79,24 @@ const CORS_HEADERS = Object.freeze({
   Vary: 'Origin',
 });
 
-export function send(response, status, body, { cors = false, extra = {} } = {}) {
-  const headers = { ...SECURITY_HEADERS, ...(cors ? CORS_HEADERS : {}), ...extra };
+/**
+ * Sends one answer. `close` also closes the connection, for a body that was refused.
+ * The answer goes out at once, but the connection closes only when the rest of that body has
+ * arrived (it is thrown away), or after BODY_TIMEOUT_MS. Closing sooner resets the connection,
+ * and a client that is still sending can then lose the answer.
+ */
+export function send(response, status, body, { cors = false, extra = {}, close = false } = {}) {
+  const headers = { ...SECURITY_HEADERS, ...(cors ? CORS_HEADERS : {}), ...extra, ...(close ? { Connection: 'close' } : {}) };
   const text = body === null ? '' : JSON.stringify(body);
   headers['Content-Length'] = Buffer.byteLength(text);
   response.writeHead(status, headers);
-  response.end(text);
+  const request = response.req;
+  if (!close || request.complete || request.destroyed) { response.end(text); return; }
+  response.write(text);
+  const finish = () => { clearTimeout(timer); response.end(); };
+  const timer = setTimeout(finish, BODY_TIMEOUT_MS);
+  request.once('close', finish);
+  request.resume();
 }
 
 export const refusal = (code, message) => ({ error: { code, message } });

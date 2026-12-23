@@ -40,7 +40,7 @@ in the same patch, with the owner's review.
 - **Length:** `Content-Length` is required. Without it, or with `Transfer-Encoding`, the answer is **411** `length-required`.
 - **Size:** 64 KB and 20,000 values by default, and 1 MB and 250,000 values for `LARGE_BODY_ROUTES` (`/analyze/leads`, `/analyze/performance`, `/recommend`, `/report`, `/plan/audience`, `/projects/items/save`). Over the limit, the answer is **413** `too-large`.
 - **Content:** the body must be valid UTF-8 and parse to a JSON object (not an array or null), with depth ≤ 32 and none of the keys `__proto__`, `constructor` or `prototype`. Otherwise **400** `invalid-input`. A body that arrives too slowly gets **408** `timeout`.
-- **Connection:** a refused body closes the connection (`Connection: close`).
+- **Connection:** a refused body closes the connection (`Connection: close`). The answer is sent at once. The connection then closes when the rest of the body has arrived (it is thrown away), or after 2 s, so a client that is still sending does not lose the answer.
 - **Unknown fields:** routes with fixed fields refuse them with 400 `invalid-input`, with `details` like `unknown field: x`.
 
 ## 4. Every response

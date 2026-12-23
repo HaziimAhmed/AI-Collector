@@ -44,21 +44,21 @@ export interface LibrarySkill {
 }
 
 const CHECKED = '2026-12-11';
-const ENGINE = 'engine repository AI-Collector (branch marketing-intelligence)'; // no folder path: this text ships in the built app
+const ENGINE = 'this repository:'; // no folder path from a computer: this text ships in the built app
 
 const foundation = (id: string, name: string, description: string, departments: string[]): LibrarySkill => ({
   id, name, description, departments, category: 'method', source: 'engine-foundation', location: `${ENGINE} docs/foundation/skills/${id}.md`,
   license: 'Project-owned (AI-Collector)', version: 'foundation v1', maintenance: 'Changed only with owner approval', dependencies: [],
   compatibility: 'Engine agents (docs/foundation/agents)', permissions: ['read'], securityReview: 'owner-approved', status: 'Approved',
-  tests: 'Method text, no code to test', runsIn: 'engine', checkedOn: CHECKED, evidence: 'File present in the engine repo (read-only check).', needsOwnerEnable: false,
+  tests: 'Method text, no code to test', runsIn: 'engine', checkedOn: CHECKED, evidence: 'File present in this repository (read-only check).', needsOwnerEnable: false,
 });
 
 const engineModule = (id: string, name: string, description: string, path: string, departments: string[]): LibrarySkill => ({
   id, name, description, departments, category: 'engine code', source: 'engine-module', location: `${ENGINE} ${path}`,
-  license: 'Project-owned (AI-Collector)', version: 'df4e836', maintenance: 'Engine branch marketing-intelligence', dependencies: ['Node.js'],
+  license: 'Project-owned (AI-Collector)', version: 'Same as the engine', maintenance: 'Maintained in this repository', dependencies: ['Node.js'],
   compatibility: 'Engine orchestrator; this app mirrors its output types', permissions: ['read'], securityReview: 'owner-approved', status: 'Installed',
   tests: 'Engine has its own test suite (not run by this app). The app checks role and task parity with the engine registry.', runsIn: 'engine',
-  checkedOn: CHECKED, evidence: 'Module present in the engine repo; parity test in src/test/engine-parity.test.ts.', needsOwnerEnable: false,
+  checkedOn: CHECKED, evidence: 'Module present in this repository; parity test in src/test/engine-parity.test.ts.', needsOwnerEnable: false,
 });
 
 const internal = (id: string, name: string, description: string, file: string, departments: string[], permissions: Level[], tests: string): LibrarySkill => ({

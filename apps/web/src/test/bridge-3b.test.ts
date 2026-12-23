@@ -4,6 +4,7 @@
 import { homedir } from 'node:os';
 import { readdirSync, readFileSync } from 'node:fs';
 import http from 'node:http';
+import net from 'node:net';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SAMPLES } from '@/api/engine-samples';
@@ -204,12 +205,38 @@ describe('bridge Step 3b', () => {
       }
       expect((await send('{"a":1}', {}, false)).status).toBe(411); // no Content-Length: Node sends it chunked
       expect((await send('{"a":1}', { 'Transfer-Encoding': 'chunked' }, false)).status).toBe(411);
-      // The bridge refuses before reading and closes; the client may see the refusal or a closed socket.
-      expect((await send('x'.repeat(64 * 1024 + 1)).catch(() => ({ status: 413 } as Reply))).status).toBe(413);
+      expect((await send('x'.repeat(64 * 1024 + 1))).status).toBe(413);
       expect((await send('{}', { 'Content-Length': String(64 * 1024 + 1) }, false)).status).toBe(413); // refused from the header alone
       expect((await raw({ method: 'POST', path: '/validate/research-input', headers: { 'Content-Type': 'application/json', 'Content-Length': '0' } })).status).toBe(400); // empty
       // Claims 5 bytes but sends more: only 5 are read, which is not valid JSON.
       expect((await send('{"product":"a"}', { 'Content-Length': '5' }, false).catch(() => ({ status: 400 } as Reply))).status).toBe(400);
+    });
+
+    it('a refused large body always gets its answer, also while the client is still sending', async (ctx) => {
+      needEngine(ctx);
+      const body = 'x'.repeat(8_000_000); // closing too early lost about 1 answer in 5 at this size
+      for (let i = 0; i < 40; i += 1) {
+        const r = await send(body);
+        expect(r.status).toBe(413);
+        expect(r.json().error.code).toBe('too-large');
+      }
+    });
+
+    it('answers at once when the length alone is too large, then closes the connection by itself', async (ctx) => {
+      needEngine(ctx);
+      const started = Date.now();
+      const seen = await new Promise<{ answer: string; answeredAfter: number; closedAfter: number }>((ok, fail) => {
+        let answer = ''; let answeredAfter = -1;
+        // Sends 1 of the 70,000 promised bytes, then stays silent and never closes.
+        const s = net.connect({ port, host: '127.0.0.1', allowHalfOpen: true }, () => s.write(`POST /validate/research-input HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nOrigin: http://localhost:8080\r\nX-AI-Collector-Client: app\r\nContent-Type: application/json\r\nContent-Length: 70000\r\n\r\nx`));
+        s.on('data', (c) => { answer += c; if (answeredAfter < 0) answeredAfter = Date.now() - started; });
+        s.on('error', fail);
+        s.on('end', () => { ok({ answer, answeredAfter, closedAfter: Date.now() - started }); s.destroy(); });
+      });
+      expect(seen.answer).toMatch(/^HTTP\/1\.1 413 /);
+      expect(seen.answer).toMatch(/connection: close/i);
+      expect(seen.answeredAfter).toBeLessThan(1500); // it does not wait for the rest
+      expect(seen.closedAfter).toBeLessThan(4500); // and it does not wait forever
     });
 
     it('refuses invalid UTF-8, malformed JSON, non-objects, forbidden keys, deep nesting and too many values', async (ctx) => {

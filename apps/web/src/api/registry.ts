@@ -1,5 +1,5 @@
-// A typed copy of the engine's role registry (src/orchestration/registry.mjs at
-// commit df4e836) and the mapping of the twelve app agents onto those roles.
+// A typed copy of the engine's role registry (src/orchestration/registry.mjs)
+// and the mapping of the twelve app agents onto those roles.
 // The engine stays the source of truth: when the HTTP client is connected,
 // listAgents() reads the real registry and this copy is only a fallback.
 

@@ -57,7 +57,7 @@ export async function createBridge({ dataDir } = {}) {
     'x-ai-collector-bridge': String(BRIDGE_PROTOCOL),
   };
   const ok = (response, body) => send(response, 200, body, { cors: true, extra: engineHeaders });
-  const fail = (response, status, code, message, close = false) => send(response, status, refusal(code, message), { cors: true, extra: close ? { ...engineHeaders, Connection: 'close' } : engineHeaders });
+  const fail = (response, status, code, message, close = false) => send(response, status, refusal(code, message), { cors: true, extra: engineHeaders, close });
 
   const GET = {
     '/status': () => statusBody(facts, startedAt),

@@ -1,5 +1,5 @@
 // Types that mirror the AI-Collector engine contracts (version 1).
-// Sources of truth in the engine repository (read-only from here):
+// Sources of truth in the engine, at the top of this repository (read-only from here):
 //   docs/intel-contract.md, src/intel/*.mjs, src/orchestration/{registry,orchestrator,security}.mjs
 // If the engine changes a contract, change it here first; the type checker then
 // shows every screen that needs updating.
